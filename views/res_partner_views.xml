@@ -34,14 +34,13 @@
                     <group name="bp_columns">
                         <group name="bp_col_left">
                             <group string="Clasificación y rol" name="bp_sec_a">
-                                <field name="x_bp_segment_id" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="x_bp_segment_id"/>
                                 <field name="x_bp_role"/>
                                 <field name="x_bp_person_type"/>
                                 <field name="x_bp_is_decisor"/>
                                 <field name="x_bp_decisor_id"
                                     domain="[('parent_id', '=', parent_id)]"
-                                    invisible="x_bp_is_decisor"
-                                    options="{'no_create': True}"/>
+                                    invisible="x_bp_is_decisor"/>
                             </group>
                             <group string="Perfil y situación" name="bp_sec_b">
                                 <field name="x_bp_company_size"/>
@@ -54,7 +53,7 @@
                             </group>
                             <group string="Disparadores y conciencia" name="bp_sec_c">
                                 <field name="x_bp_trigger_ids" widget="many2many_tags"
-                                    options="{'color_field': 'color', 'no_create': True}"/>
+                                    options="{'color_field': 'color'}"/>
                                 <field name="x_bp_awareness"/>
                                 <field name="x_bp_temperature"/>
                             </group>
@@ -86,7 +85,7 @@
                                      las etiquetas ya cargadas se conservan si cambia el segmento -->
                                 <field name="x_bp_pain_ids" widget="many2many_tags"
                                     domain="[('segment_id', '=', x_bp_segment_id)]"
-                                    options="{'color_field': 'color', 'no_create': True}"/>
+                                    options="{'color_field': 'color'}"/>
                                 <field name="x_bp_client_words"
                                     placeholder="Frases textuales del cliente, entre comillas"/>
                             </group>
