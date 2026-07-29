@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bp_segment_user,bp.segment usuario,model_bp_segment,base.group_user,1,1,1,0
+access_bp_segment_system,bp.segment admin,model_bp_segment,base.group_system,1,1,1,1
+access_bp_trigger_user,bp.trigger usuario,model_bp_trigger,base.group_user,1,1,1,0
+access_bp_trigger_system,bp.trigger admin,model_bp_trigger,base.group_system,1,1,1,1
+access_bp_pain_user,bp.pain usuario,model_bp_pain,base.group_user,1,1,1,0
+access_bp_pain_system,bp.pain admin,model_bp_pain,base.group_system,1,1,1,1

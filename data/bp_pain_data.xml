@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dolores típicos pre-cargados, vinculados a su segmento -->
+    <data noupdate="1">
+        <!-- Distribución / comercio multicanal -->
+        <record id="pain_dist_stock" model="bp.pain">
+            <field name="name">Stock que no cierra entre sucursales</field>
+            <field name="segment_id" ref="segment_distribucion"/>
+        </record>
+        <record id="pain_dist_doble_carga" model="bp.pain">
+            <field name="name">Doble/triple carga de datos</field>
+            <field name="segment_id" ref="segment_distribucion"/>
+        </record>
+        <record id="pain_dist_listas" model="bp.pain">
+            <field name="name">Listas de precios desactualizadas</field>
+            <field name="segment_id" ref="segment_distribucion"/>
+        </record>
+        <record id="pain_dist_remitos" model="bp.pain">
+            <field name="name">Remitos y facturas matcheados a mano</field>
+            <field name="segment_id" ref="segment_distribucion"/>
+        </record>
+        <record id="pain_dist_reportes" model="bp.pain">
+            <field name="name">Reportes armados a mano</field>
+            <field name="segment_id" ref="segment_distribucion"/>
+        </record>
+
+        <!-- Rescate Odoo -->
+        <record id="pain_rescate_cae" model="bp.pain">
+            <field name="name">Errores de CAE que frenan facturación</field>
+            <field name="segment_id" ref="segment_rescate_odoo"/>
+        </record>
+        <record id="pain_rescate_libro_diario" model="bp.pain">
+            <field name="name">Libro Diario a mano en Excel</field>
+            <field name="segment_id" ref="segment_rescate_odoo"/>
+        </record>
+        <record id="pain_rescate_retenciones" model="bp.pain">
+            <field name="name">Retenciones/remitos que fallan</field>
+            <field name="segment_id" ref="segment_rescate_odoo"/>
+        </record>
+        <record id="pain_rescate_modulos" model="bp.pain">
+            <field name="name">Módulos pagos sin usar</field>
+            <field name="segment_id" ref="segment_rescate_odoo"/>
+        </record>
+        <record id="pain_rescate_soporte" model="bp.pain">
+            <field name="name">Soporte que no responde</field>
+            <field name="segment_id" ref="segment_rescate_odoo"/>
+        </record>
+
+        <!-- Manufactura pyme -->
+        <record id="pain_manuf_costo" model="bp.pain">
+            <field name="name">Costo de fabricación desconocido</field>
+            <field name="segment_id" ref="segment_manufactura"/>
+        </record>
+        <record id="pain_manuf_planillas" model="bp.pain">
+            <field name="name">Planillas de producción</field>
+            <field name="segment_id" ref="segment_manufactura"/>
+        </record>
+        <record id="pain_manuf_trazabilidad" model="bp.pain">
+            <field name="name">Sin trazabilidad</field>
+            <field name="segment_id" ref="segment_manufactura"/>
+        </record>
+        <record id="pain_manuf_insumos" model="bp.pain">
+            <field name="name">Sin alertas de stock de insumos</field>
+            <field name="segment_id" ref="segment_manufactura"/>
+        </record>
+        <record id="pain_manuf_margenes" model="bp.pain">
+            <field name="name">Precios que defienden márgenes invisibles</field>
+            <field name="segment_id" ref="segment_manufactura"/>
+        </record>
+
+        <!-- Cortinero / toldero / aberturas -->
+        <record id="pain_cort_medidas" model="bp.pain">
+            <field name="name">Medidas a mano en la casa del cliente</field>
+            <field name="segment_id" ref="segment_cortinero"/>
+        </record>
+        <record id="pain_cort_recarga" model="bp.pain">
+            <field name="name">Re-carga en oficina con errores</field>
+            <field name="segment_id" ref="segment_cortinero"/>
+        </record>
+        <record id="pain_cort_confeccion" model="bp.pain">
+            <field name="name">Cortina/toldo mal confeccionado</field>
+            <field name="segment_id" ref="segment_cortinero"/>
+        </record>
+        <record id="pain_cort_estado" model="bp.pain">
+            <field name="name">Pedidos sin estado visible</field>
+            <field name="segment_id" ref="segment_cortinero"/>
+        </record>
+        <record id="pain_cort_presupuestos" model="bp.pain">
+            <field name="name">Presupuestos lentos que pierden la venta</field>
+            <field name="segment_id" ref="segment_cortinero"/>
+        </record>
+        <record id="pain_cort_historico" model="bp.pain">
+            <field name="name">Histórico en teléfonos y papeles</field>
+            <field name="segment_id" ref="segment_cortinero"/>
+        </record>
+        <record id="pain_cort_ctas_ctes" model="bp.pain">
+            <field name="name">Cuentas corrientes dispersas</field>
+            <field name="segment_id" ref="segment_cortinero"/>
+        </record>
+    </data>
+</odoo>

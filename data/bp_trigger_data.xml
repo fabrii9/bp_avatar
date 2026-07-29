@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Disparadores de compra iniciales -->
+    <data noupdate="1">
+        <record id="trigger_sucursal_nueva" model="bp.trigger">
+            <field name="name">Sucursal o local nuevo</field>
+        </record>
+        <record id="trigger_canal_online" model="bp.trigger">
+            <field name="name">Canal online nuevo</field>
+        </record>
+        <record id="trigger_sistema_falla" model="bp.trigger">
+            <field name="name">Sistema actual falla</field>
+        </record>
+        <record id="trigger_sucesion" model="bp.trigger">
+            <field name="name">Sucesión generacional</field>
+        </record>
+        <record id="trigger_error_caro" model="bp.trigger">
+            <field name="name">Error caro reciente</field>
+        </record>
+        <record id="trigger_temporada" model="bp.trigger">
+            <field name="name">Temporada que viene</field>
+        </record>
+        <record id="trigger_empleado_clave" model="bp.trigger">
+            <field name="name">Empleado clave se fue</field>
+        </record>
+        <record id="trigger_cambio_regulatorio" model="bp.trigger">
+            <field name="name">Cambio regulatorio (ARCA)</field>
+        </record>
+        <record id="trigger_trazabilidad" model="bp.trigger">
+            <field name="name">Cliente grande exige trazabilidad</field>
+        </record>
+        <record id="trigger_crecimiento" model="bp.trigger">
+            <field name="name">Crecimiento que desborda la operación</field>
+        </record>
+    </data>
+</odoo>

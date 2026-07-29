@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================ Segmentos ============================ -->
+    <record id="bp_segment_list_view" model="ir.ui.view">
+        <field name="name">bp.segment.list</field>
+        <field name="model">bp.segment</field>
+        <field name="arch" type="xml">
+            <list string="Segmentos" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="bp_segment_form_view" model="ir.ui.view">
+        <field name="name">bp.segment.form</field>
+        <field name="model">bp.segment</field>
+        <field name="arch" type="xml">
+            <form string="Segmento">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bp_segment_action" model="ir.actions.act_window">
+        <field name="name">Segmentos buyer persona</field>
+        <field name="res_model">bp.segment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ========================== Disparadores =========================== -->
+    <record id="bp_trigger_list_view" model="ir.ui.view">
+        <field name="name">bp.trigger.list</field>
+        <field name="model">bp.trigger</field>
+        <field name="arch" type="xml">
+            <list string="Disparadores" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="bp_trigger_form_view" model="ir.ui.view">
+        <field name="name">bp.trigger.form</field>
+        <field name="model">bp.trigger</field>
+        <field name="arch" type="xml">
+            <form string="Disparador">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color" widget="color_picker"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bp_trigger_action" model="ir.actions.act_window">
+        <field name="name">Disparadores de compra</field>
+        <field name="res_model">bp.trigger</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ============================ Dolores ============================== -->
+    <record id="bp_pain_list_view" model="ir.ui.view">
+        <field name="name">bp.pain.list</field>
+        <field name="model">bp.pain</field>
+        <field name="arch" type="xml">
+            <list string="Dolores típicos" editable="bottom">
+                <field name="name"/>
+                <field name="segment_id"/>
+                <field name="color" widget="color_picker"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="bp_pain_form_view" model="ir.ui.view">
+        <field name="name">bp.pain.form</field>
+        <field name="model">bp.pain</field>
+        <field name="arch" type="xml">
+            <form string="Dolor típico">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="segment_id"/>
+                        <field name="color" widget="color_picker"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bp_pain_action" model="ir.actions.act_window">
+        <field name="name">Dolores típicos</field>
+        <field name="res_model">bp.pain</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_group_by': 'segment_id'}</field>
+    </record>
+
+    <!-- ================== Menús en Configuración de Contactos ============ -->
+    <menuitem id="menu_bp_segment"
+        name="Segmentos buyer persona"
+        parent="contacts.res_partner_menu_config"
+        action="bp_segment_action"
+        sequence="20"/>
+    <menuitem id="menu_bp_trigger"
+        name="Disparadores de compra"
+        parent="contacts.res_partner_menu_config"
+        action="bp_trigger_action"
+        sequence="21"/>
+    <menuitem id="menu_bp_pain"
+        name="Dolores típicos"
+        parent="contacts.res_partner_menu_config"
+        action="bp_pain_action"
+        sequence="22"/>
+</odoo>

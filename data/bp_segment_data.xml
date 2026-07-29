@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Segmentos iniciales (noupdate: el negocio los edita sin que se pisen) -->
+    <data noupdate="1">
+        <record id="segment_distribucion" model="bp.segment">
+            <field name="name">Distribución / comercio multicanal</field>
+            <field name="description">Stock entre sucursales, listas de precios, facturación ARCA</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="segment_rescate_odoo" model="bp.segment">
+            <field name="name">Rescate Odoo</field>
+            <field name="description">Ya tiene Odoo y sufre: localización, CAE, soporte</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="segment_manufactura" model="bp.segment">
+            <field name="name">Manufactura pyme</field>
+            <field name="description">Costos reales, trazabilidad, planillas de producción</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="segment_cortinero" model="bp.segment">
+            <field name="name">Cortinero / toldero / aberturas</field>
+            <field name="description">Trabajo a medida, relevamiento, confección, instalación</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="segment_ecommerce" model="bp.segment">
+            <field name="name">Ecommerce / multicanal</field>
+            <field name="description">Mercado Libre + web + mostrador, un solo stock</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="segment_otro" model="bp.segment">
+            <field name="name">Otro</field>
+            <field name="description">Libre</field>
+            <field name="sequence">90</field>
+        </record>
+    </data>
+</odoo>
