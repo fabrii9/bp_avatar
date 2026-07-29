@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===== Oportunidad CRM: pestaña Buyer Persona (reflejo del contacto) == -->
+    <record id="crm_lead_view_form_bp" model="ir.ui.view">
+        <field name="name">crm.lead.form.bp.avatar</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <!-- Misma info del contacto vinculado: al setear el contacto
+                     de la oportunidad, acá aparece su Buyer Persona -->
+                <page name="buyer_persona" string="Buyer Persona"
+                    invisible="not partner_id">
+                    <field name="x_bp_currency_id" invisible="1"/>
+
+                    <!-- Encabezado: scoring del contacto -->
+                    <group name="bp_header" col="4">
+                        <field name="x_bp_completeness" widget="progressbar"/>
+                        <field name="x_bp_avatar_state" widget="badge"
+                            decoration-success="x_bp_avatar_state == 'completo'"
+                            decoration-info="x_bp_avatar_state == 'perfilado'"
+                            decoration-warning="x_bp_avatar_state == 'inicial'"
+                            decoration-danger="x_bp_avatar_state == 'vacio'"/>
+                        <field name="x_bp_icp_fit" widget="badge"
+                            decoration-success="x_bp_icp_fit == 'a'"
+                            decoration-warning="x_bp_icp_fit == 'b'"
+                            decoration-danger="x_bp_icp_fit == 'c'"/>
+                        <field name="x_bp_temperature" widget="badge"
+                            decoration-danger="x_bp_temperature == 'caliente'"
+                            decoration-warning="x_bp_temperature == 'tibio'"
+                            decoration-info="x_bp_temperature == 'frio'"/>
+                    </group>
+
+                    <!-- Dos columnas de grupos (mismo layout que el contacto) -->
+                    <group name="bp_columns">
+                        <group name="bp_col_left">
+                            <group string="Clasificación y rol" name="bp_sec_a">
+                                <field name="x_bp_segment_id"/>
+                                <field name="x_bp_role"/>
+                                <field name="x_bp_person_type"/>
+                                <field name="x_bp_is_decisor"/>
+                                <field name="x_bp_decisor_id"
+                                    invisible="x_bp_is_decisor"/>
+                            </group>
+                            <group string="Perfil y situación" name="bp_sec_b">
+                                <field name="x_bp_company_size"/>
+                                <field name="x_bp_structure"
+                                    placeholder="Local + taller + 2 vendedores en la calle"/>
+                                <field name="x_bp_current_system"/>
+                                <field name="x_bp_revenue" widget="monetary"/>
+                                <field name="x_bp_channels"
+                                    placeholder="Local, obra, web, Mercado Libre"/>
+                            </group>
+                            <group string="Disparadores y conciencia" name="bp_sec_c">
+                                <field name="x_bp_trigger_ids" widget="many2many_tags"
+                                    options="{'color_field': 'color'}"/>
+                                <field name="x_bp_awareness"/>
+                                <field name="x_bp_temperature"/>
+                            </group>
+                            <group string="Decisión y calificación" name="bp_sec_f">
+                                <field name="x_bp_budget"/>
+                                <field name="x_bp_target_date"/>
+                                <field name="x_bp_date_reason"
+                                    placeholder="Antes de la temporada"/>
+                                <field name="x_bp_decision_process"
+                                    placeholder="Decide el padre, el hijo propone, la contadora veta"/>
+                                <field name="x_bp_veto_players"
+                                    placeholder="Contador externo, socio, encargado"/>
+                                <field name="x_bp_success_criteria"/>
+                                <field name="x_bp_qualification_notes"/>
+                            </group>
+                        </group>
+                        <group name="bp_col_right">
+                            <group string="Dolores" name="bp_sec_d">
+                                <field name="x_bp_pain_visible"
+                                    placeholder="Las medidas viajan a mano en papel y se re-cargan en la oficina"/>
+                                <field name="x_bp_pain_economic"
+                                    placeholder="Una cortina mal hecha por error sale material + mano de obra + cliente"/>
+                                <field name="x_bp_pain_cost_monthly" widget="monetary"/>
+                                <field name="x_bp_pain_emotional"
+                                    placeholder="Si no estoy yo, se frena todo"/>
+                                <field name="x_bp_pain_strategic"
+                                    placeholder="No puedo abrir otro local sin ordenar esto"/>
+                                <field name="x_bp_pain_ids" widget="many2many_tags"
+                                    domain="[('segment_id', '=', x_bp_segment_id)]"
+                                    options="{'color_field': 'color'}"/>
+                                <field name="x_bp_client_words"
+                                    placeholder="Frases textuales del cliente, entre comillas"/>
+                            </group>
+                            <group string="Motivaciones" name="bp_sec_e">
+                                <field name="x_bp_motivation"/>
+                                <field name="x_bp_keeps_awake"
+                                    placeholder="El miedo real, no el declarado"/>
+                                <field name="x_bp_success_measure"
+                                    placeholder="Que el negocio ande sin mí"/>
+                                <field name="x_bp_fears"
+                                    placeholder="Perder el histórico · Que el proveedor desaparezca"/>
+                            </group>
+                            <group string="Comunicación y seguimiento" name="bp_sec_g">
+                                <field name="x_bp_channel"/>
+                                <field name="x_bp_best_time"
+                                    placeholder="Mañanas, antes de abrir el local"/>
+                                <field name="x_bp_objections"
+                                    placeholder="Una por línea"/>
+                                <field name="x_bp_next_step"
+                                    placeholder="Demo martes 10 hs"/>
+                                <field name="x_bp_next_step_date"/>
+                            </group>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

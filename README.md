@@ -11,6 +11,8 @@ Todo el texto visible está en español (es-AR).
 ## Contenido
 
 - Pestaña «Buyer Persona» en el formulario del contacto (solo personas, no empresas)
+- Pestaña «Buyer Persona» también en la oportunidad del CRM: refleja y edita
+  la ficha del contacto vinculado (`partner_id`) — aparece al setear el contacto
 - 3 catálogos configurables con datos iniciales, en Contactos → Configuración:
   - Segmentos buyer persona (`bp.segment`)
   - Disparadores de compra (`bp.trigger`)
